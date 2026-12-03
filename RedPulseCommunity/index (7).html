@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RedPulse Community</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one long scroll; a heartbeat line threads the hero, sections alternate white and blush bands; the blood-group matcher is the one interactive moment */
+:root{
+  --bg:#E6F0FB; --band:#D3E4F7; --ink:#141418; --muted:#2E3440; --line:#BFD4EC;
+  --red:#C8102E; --red-ink:#FFFFFF; --red-soft:#F7D9DE; --card:#F7FAFE;
+  color-scheme:light;
+  --display:"Sora",ui-sans-serif,system-ui,sans-serif;
+  --body:"Hanken Grotesk",ui-sans-serif,system-ui,sans-serif;
+}
+/* Single light-blue theme by choice */
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:var(--display);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-0.02em}
+p{margin:0}
+a{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{padding-block:88px}
+.band{background:var(--band)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.lede{color:var(--muted);font-size:19px;max-width:60ch}
+.head{display:grid;gap:14px;margin-bottom:44px;max-width:720px}
+h2{font-size:clamp(30px,4.4vw,46px)}
+h3{font-size:20px}
+
+/* Nav */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand svg{width:40px;height:auto}
+.brand b{font-family:var(--display);font-size:20px;letter-spacing:-.02em}
+.brand b span{color:var(--red)}
+.brand small{display:block;font-size:10px;letter-spacing:.3em;font-weight:700;color:var(--muted);margin-top:-2px}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.nav ul a:hover{color:var(--red)}
+
+/* Hero */
+.hero{padding-block:40px 72px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(42px,6.6vw,80px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .lede{margin-top:22px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--red);cursor:pointer;font-family:var(--body)}
+.btn.primary{background:var(--red);color:var(--red-ink)}
+.btn.ghost{background:transparent;color:var(--red)}
+.btn:hover{transform:translateY(-1px)}
+.hero-art{display:grid;place-items:center}
+.hero-art svg{width:100%;max-width:360px;height:auto}
+.pulse{display:block;width:100%;height:70px;margin-top:56px}
+.pulse path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2400;stroke-dashoffset:0;animation:draw 2.6s ease-out both}
+@keyframes draw{from{stroke-dashoffset:2400}to{stroke-dashoffset:0}}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.stat{border-top:3px solid var(--red);padding-top:18px;display:grid;gap:6px;align-content:start}
+.stat strong{font-family:var(--display);font-size:clamp(34px,4vw,48px);color:var(--red);font-variant-numeric:tabular-nums}
+.stat p{color:var(--muted)}
+
+/* Thalassemia */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.split p+p{margin-top:16px}
+.quote{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;display:grid;gap:14px}
+.quote p{font-family:var(--display);font-size:24px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.quote span{color:var(--muted);font-size:15px}
+.ticks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.ticks li{display:grid;grid-template-columns:24px 1fr;gap:12px}
+.ticks svg{width:22px;height:22px;margin-top:3px}
+
+/* Eligibility */
+.elig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.elig div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:4px;align-content:start}
+.elig strong{font-family:var(--display);font-size:28px;font-variant-numeric:tabular-nums}
+.elig span{color:var(--muted);font-size:15px}
+.note{margin-top:22px;color:var(--muted);font-size:15px}
+
+/* Steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;gap:10px;align-content:start}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--red);color:var(--red-ink);font-family:var(--display);font-weight:700}
+.steps p{color:var(--muted)}
+.steps .time{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+
+/* Matcher */
+.matcher{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;display:grid;gap:28px}
+.groups{display:flex;flex-wrap:wrap;gap:10px}
+.groups button{min-width:72px;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-family:var(--display);font-weight:700;font-size:18px;cursor:pointer}
+.groups button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:var(--red-ink)}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.result h3{margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:6px 14px;border-radius:999px;background:var(--red-soft);color:var(--ink);font-weight:700;font-size:15px}
+.chip.off{background:transparent;color:var(--muted);border:1px dashed var(--line);font-weight:500;text-decoration:line-through}
+.fun{color:var(--muted)}
+
+/* Myths */
+.myths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.myth{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--card);display:grid;gap:10px}
+.myth .m{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.myth .f{font-weight:600}
+.myth .tag{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+
+/* Community */
+.do{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.do div{display:grid;gap:10px;align-content:start}
+.do svg{width:40px;height:40px}
+.do p{color:var(--muted)}
+
+/* Join */
+.join{background:var(--red);color:var(--red-ink)}
+.join .inner{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.join h2{color:var(--red-ink)}
+.join p{opacity:.92;margin-top:14px;font-size:19px}
+.handle{background:var(--red-ink);color:var(--red);border-radius:20px;padding:28px;display:grid;gap:14px;justify-items:start}
+.handle{gap:22px}
+.handle code{font-family:var(--display);font-size:20px;font-weight:700;overflow-wrap:anywhere}
+.contact-label{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.contact-row{display:grid;gap:10px;justify-items:start;width:100%;min-width:0}
+.contact-row+.contact-row{border-top:1px solid var(--line);padding-top:20px}
+.contact-row .k{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.handle .btn.copy{color:var(--red);background:transparent}
+.handle .btn{border-color:var(--red);background:var(--red);color:var(--red-ink)}
+.copied{font-size:14px;min-height:20px;color:var(--ink)}
+footer{padding-block:36px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* About us */
+.about{padding-top:24px}
+.about-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:44px;display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+.about-card h2{margin-top:14px}
+.motto{margin-top:18px;line-height:1.3;text-wrap:balance;font-family:var(--display);font-size:22px;font-weight:700;color:var(--red);letter-spacing:-.01em}
+.about-card p.body{font-size:19px;line-height:1.65}
+.focus{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.focus span{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:var(--red-soft);font-weight:700;font-size:15px}
+.focus span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red)}
+
+/* Info on thalassemia */
+.info{padding-top:24px}
+.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.info-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;gap:10px;align-content:start;min-width:0}
+.info-card .tag{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.info-card p{color:var(--muted)}
+.inherit{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px;display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center}
+.inherit p{color:var(--muted);margin-top:10px}
+.kids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kid{display:grid;justify-items:center;gap:8px;text-align:center}
+.kid i{width:56px;height:56px;border-radius:50%;border:3px solid var(--red);display:block}
+.kid i.half{background:linear-gradient(90deg,var(--red) 50%,transparent 50%)}
+.kid i.full{background:var(--red)}
+.kid b{font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums}
+.kid span{font-size:14px;color:var(--muted);line-height:1.35}
+.source{margin-top:22px;font-size:14px;color:var(--muted)}
+
+@media (max-width:860px){
+  .hero-grid,.split,.result,.join .inner,.about-card{grid-template-columns:1fr}
+  .hero-art{order:-1}.hero-art svg{max-width:240px}
+  .elig{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:1fr}
+  .do,.stats{grid-template-columns:1fr}
+  .info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inherit{grid-template-columns:1fr}
+  .nav ul{display:none}
+  section{padding-block:64px}
+}
+@media (max-width:520px){
+  .elig,.steps,.myths{grid-template-columns:1fr}
+  .matcher{padding:22px}
+  .about-card{padding:26px}
+  .info-grid{grid-template-columns:1fr}
+  .kids{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inherit{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){.pulse path{animation:none}.btn:hover{transform:none}}
+</style>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 50 300 265">
+      <g><path d="M148 315 C110 316 70 306 48 286 C32 270 24 248 24 226 C24 210 20 196 22 186 C24 176 38 174 42 184 C46 196 48 210 54 222 C58 214 70 212 74 222 C78 214 90 214 93 226 C98 220 108 222 110 234 C116 230 126 234 126 246 C134 250 142 256 148 262 Z" fill="var(--ink)"/>
+        <path d="M54 222 C56 240 60 254 70 266 M72 276 C92 290 116 296 140 294" fill="none" stroke="var(--bg)" stroke-width="4" stroke-linecap="round"/></g>
+      <g transform="translate(300 0) scale(-1 1)"><path d="M148 315 C110 316 70 306 48 286 C32 270 24 248 24 226 C24 210 20 196 22 186 C24 176 38 174 42 184 C46 196 48 210 54 222 C58 214 70 212 74 222 C78 214 90 214 93 226 C98 220 108 222 110 234 C116 230 126 234 126 246 C134 250 142 256 148 262 Z" fill="var(--ink)"/>
+        <path d="M54 222 C56 240 60 254 70 266 M72 276 C92 290 116 296 140 294" fill="none" stroke="var(--bg)" stroke-width="4" stroke-linecap="round"/></g>
+      <g transform="translate(0 50)"><path d="M150 10 C150 10 85 95 85 140 A65 65 0 0 0 215 140 C215 95 150 10 150 10 Z" fill="var(--red)"/>
+        <path d="M100 146 H124 L134 131 L148 174 L162 110 L174 146 H200" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--red-soft)"/><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="var(--red)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="wrap nav">
+  <a class="brand" href="#top" aria-label="RedPulse Community home">
+    <svg aria-hidden="true"><use href="#logo"/></svg>
+    <span><b><span>red</span>pulse</b><small>COMMUNITY</small></span>
+  </a>
+  <nav aria-label="Sections"><ul>
+    <li><a href="#about">About us</a></li>
+    <li><a href="#why">Why donate</a></li>
+    <li><a href="#info">Info on thalassemia</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#match">Blood groups</a></li>
+    <li><a href="#contact">Contact us</a></li>
+  </ul></nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Every drop gives life</p>
+          <h1>One hour of your day can give someone <em>more good days.</em></h1>
+          <p class="lede">RedPulse Community is a growing family of voluntary blood donors, volunteers and friends. We make donating simple and joyful, and we stand beside thalassemia warriors who count on regular donors to live full lives.</p>
+          <div class="ctas">
+            <a class="btn primary" href="https://www.instagram.com/redpulsecommunity/" target="_blank" rel="noopener">Join the community</a>
+            <a class="btn ghost" href="#how">See how donating works</a>
+          </div>
+        </div>
+        <div class="hero-art"><svg role="img" aria-label="RedPulse logo: a blood drop with a heartbeat line, held in two cupped palms"><use href="#logo"/></svg></div>
+      </div>
+      <svg class="pulse" viewBox="0 0 1100 70" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 40 H380 L400 22 L418 40 H450 L478 4 L510 66 L536 40 H580 L596 28 L612 40 H1100"/>
+      </svg>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <div class="about-card">
+        <div>
+          <p class="eyebrow">About us</p>
+          <h2>A thalassemia awareness community that brings donors together.</h2>
+          <p class="motto">Ordinary people, extraordinary kindness.</p>
+        </div>
+        <div>
+          <p class="body">RedPulse Community is a thalassemia awareness initiative that brings people together to make every blood drop count. We create thalassemia awareness and facilitate voluntary blood donation camps with blood banks. Our goal is a steady donor community, so every thalassemia warrior gets the blood they need.</p>
+          <div class="focus"><span>Thalassemia awareness</span><span>Blood donation camps</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="band">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Why donate</p>
+        <h2>Blood can't be made in a factory. It only comes from people like you.</h2>
+        <p class="lede">Every unit in a hospital fridge started with someone who decided to give an hour. Here is what that hour does.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>Up to 3</strong><p>patients can be helped by one donation, once it is separated into red cells, plasma and platelets.</p></div>
+        <div class="stat"><strong>~10 min</strong><p>is how long the actual donation takes. The whole visit, with check-up and snacks, is usually under an hour.</p></div>
+        <div class="stat"><strong>350–450 ml</strong><p>is a typical donation. Your body replaces the fluid within a day or two and rebuilds red cells over the following weeks.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="thalassemia">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Thalassemia warriors</p>
+        <h2 style="margin:14px 0 22px">Some of the bravest people we know.</h2>
+        <p>Thalassemia is an inherited blood condition in which the body makes less healthy haemoglobin, the part of red blood cells that carries oxygen. Many people with thalassemia major need a blood transfusion every few weeks, for life.</p>
+        <p>With regular transfusions and good care, they go to school, build careers, play sport and chase big dreams. What makes that possible is a steady supply of safe blood, and that is where regular donors come in.</p>
+        <ul class="ticks">
+          <li><svg aria-hidden="true"><use href="#tick"/></svg><span><b>Regular donors matter most.</b> A donor who comes back every few months is a reliable lifeline.</span></li>
+          <li><svg aria-hidden="true"><use href="#tick"/></svg><span><b>Every blood group is needed.</b> Common groups are in daily demand; rare ones are precious.</span></li>
+          <li><svg aria-hidden="true"><use href="#tick"/></svg><span><b>Awareness helps too.</b> Knowing about carrier testing before marriage helps families plan with confidence.</span></li>
+        </ul>
+      </div>
+      <figure class="quote" style="margin:0">
+        <p>“When donors show up, warriors show up for their lives. School, exams, cricket on Sunday. That's what your blood gives.”</p>
+        <span>The idea at the heart of RedPulse Community</span>
+      </figure>
+    </div>
+  </section>
+
+  <section id="info" class="info">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Know the facts</p>
+        <h2>Info on thalassemia</h2>
+        <p class="lede">What thalassemia is, how it passes through families, how it is treated, and how it can be prevented.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-card"><span class="tag">What it is</span><h3>An inherited blood disorder</h3><p>The body makes less healthy haemoglobin, the protein in red blood cells that carries oxygen. It is passed from parents to children through genes. It is not contagious, so you cannot catch it from anyone.</p></div>
+        <div class="info-card"><span class="tag">Thalassemia minor</span><h3>Carriers</h3><p>A carrier has one changed gene. Most carriers are healthy and may only have mild anaemia, which is often mistaken for iron deficiency. Most carriers do not know they are carriers.</p></div>
+        <div class="info-card"><span class="tag">Thalassemia major</span><h3>The serious form</h3><p>A child with two changed genes, one from each parent, has severe anaemia from early childhood and needs blood transfusions every 2 to 4 weeks, for life.</p></div>
+        <div class="info-card"><span class="tag">Treatment</span><h3>Blood, medicine and a cure</h3><p>Regular safe blood transfusions, plus iron chelation medicine to remove the extra iron that transfusions leave behind. A bone marrow (stem cell) transplant from a matched donor is the only established cure.</p></div>
+        <div class="info-card"><span class="tag">Prevention</span><h3>One simple blood test</h3><p>A blood test, often called the HPLC test, shows whether you are a carrier. It is best done before marriage or early in pregnancy, especially if thalassemia runs in the family.</p></div>
+        <div class="info-card"><span class="tag">How you can help</span><h3>Three small steps</h3><p>Donate blood regularly, get yourself tested, and talk about thalassemia with your family and friends. Awareness is the first step to prevention.</p></div>
+      </div>
+
+      <div class="inherit">
+        <div>
+          <h3>When both parents are carriers</h3>
+          <p>In every pregnancy, the chances for the baby are the same. A carrier test before marriage or pregnancy helps couples plan with full knowledge.</p>
+        </div>
+        <div class="kids" role="img" aria-label="Chances in each pregnancy when both parents are carriers: 25 percent no thalassemia, 50 percent carrier, 25 percent thalassemia major">
+          <div class="kid"><i></i><b>25%</b><span>No thalassemia</span></div>
+          <div class="kid"><i class="half"></i><b>25%</b><span>Carrier</span></div>
+          <div class="kid"><i class="half"></i><b>25%</b><span>Carrier</span></div>
+          <div class="kid"><i class="full"></i><b>25%</b><span>Thalassemia major</span></div>
+        </div>
+      </div>
+
+      <p class="source">For medical advice, testing or treatment, please consult a doctor.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Can I donate?</p>
+        <h2>Most healthy adults can.</h2>
+        <p class="lede">These are the basic guidelines followed by blood banks in India. A quick check-up on the day confirms the rest.</p>
+      </div>
+      <div class="elig">
+        <div><strong>18–65</strong><span>years of age</span></div>
+        <div><strong>45 kg+</strong><span>body weight</span></div>
+        <div><strong>12.5 g/dL+</strong><span>haemoglobin, checked with a quick finger prick</span></div>
+        <div><strong>3–4 months</strong><span>at least, between two blood donations</span></div>
+      </div>
+      <p class="note">The doctor or blood bank team always makes the final call. If you have a health condition, take medicines, or have had a recent tattoo, illness or surgery, just mention it at the check-up.</p>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Donation day</p>
+        <h2>Three easy steps, start to finish.</h2>
+        <p class="lede">Eat a good meal and drink plenty of water beforehand. Bring a photo ID.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="time">5–10 minutes</span><h3>Mini check-up</h3><p>Weight, blood pressure, pulse and a quick haemoglobin test.</p></li>
+        <li><span class="time">About 10 minutes</span><h3>Donate</h3><p>Relax in a comfy chair while a trained team collects your blood.</p></li>
+        <li><span class="time">10–15 minutes</span><h3>Rest and refresh</h3><p>Juice, snacks and a smile. You just gave someone more good days.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="match" class="band">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Know your type</p>
+        <h2>Who can your blood help?</h2>
+        <p class="lede">Tap a blood group to see red-cell compatibility. Hospitals always cross-match before a transfusion, so this is for learning, not for medical decisions.</p>
+      </div>
+      <div class="matcher">
+        <div class="groups" role="group" aria-label="Choose a blood group" id="groups"></div>
+        <div class="result">
+          <div><h3 id="giveTitle">Can give to</h3><div class="chips" id="give"></div></div>
+          <div><h3 id="getTitle">Can receive from</h3><div class="chips" id="get"></div></div>
+        </div>
+        <p class="fun" id="fun"></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Myths and facts</p>
+        <h2>Let's clear a few things up.</h2>
+      </div>
+      <div class="myths">
+        <div class="myth"><span class="tag">Myth</span><p class="m">Donating blood makes you weak for weeks.</p><p class="f">Most people feel normal after a short rest and a snack, and get back to their day.</p></div>
+        <div class="myth"><span class="tag">Myth</span><p class="m">You can catch an infection by donating.</p><p class="f">Every needle and bag is sterile and used only once. Donating is safe.</p></div>
+        <div class="myth"><span class="tag">Myth</span><p class="m">Vegetarians can't donate blood.</p><p class="f">Diet doesn't decide it. What matters is healthy haemoglobin, which the check-up confirms.</p></div>
+        <div class="myth"><span class="tag">Myth</span><p class="m">My blood group is common, so I'm not needed.</p><p class="f">Common groups are needed the most, because most patients share them.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">What we do</p>
+        <h2>RedPulse Community, together for life.</h2>
+      </div>
+      <div class="do">
+        <div>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="9" width="32" height="27" rx="5" fill="none" stroke="var(--red)" stroke-width="2.5"/><path d="M4 17h32M13 5v8M27 5v8" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round"/><path d="M20 21c0 0-5 5.5-5 8.2a5 5 0 0 0 10 0C25 26.5 20 21 20 21z" fill="var(--red)"/></svg>
+          <h3>Donation camps</h3><p>We organise friendly camps with blood banks at colleges, offices and neighbourhoods.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="14" r="6" fill="none" stroke="var(--red)" stroke-width="2.5"/><circle cx="28" cy="16" r="5" fill="none" stroke="var(--red)" stroke-width="2.5"/><path d="M3 34c1.5-7 6-10 11-10s9.5 3 11 10M24 25.5c5-1 10.5 1.5 12.5 8.5" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <h3>Donor network</h3><p>A caring circle of donors of every blood group, ready to help when families need it.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 22h8l3-6 5 14 5-20 4 12h9" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Awareness</h3><p>Simple, friendly information about blood donation and thalassemia, shared online and in person.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" class="join">
+    <div class="wrap inner">
+      <div>
+        <h2>Be someone's reason to smile today.</h2>
+        <p>Follow us on Instagram for camp dates, donor stories and ways to help. Message or email us to donate, volunteer or host a camp.</p>
+      </div>
+      <div class="handle" id="contact">
+        <p class="contact-label">Contact us</p>
+        <div class="contact-row">
+          <span class="k">Instagram</span>
+          <code id="ig">@redpulsecommunity</code>
+          <div class="ctas" style="margin-top:0">
+            <a class="btn" href="https://www.instagram.com/redpulsecommunity/" target="_blank" rel="noopener">Open on Instagram</a>
+            <button class="btn ghost copy" type="button" id="copy" data-target="ig" data-label="handle">Copy handle</button>
+          </div>
+        </div>
+        <div class="contact-row">
+          <span class="k">Email</span>
+          <code id="mail">redpulsecommunity@gmail.com</code>
+          <div class="ctas" style="margin-top:0">
+            <a class="btn" href="mailto:redpulsecommunity@gmail.com">Send an email</a>
+            <button class="btn ghost copy" type="button" id="copyMail" data-target="mail" data-label="email">Copy email</button>
+          </div>
+        </div>
+        <p class="copied" id="copied" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© RedPulse Community · Every drop gives life · redpulsecommunity@gmail.com</span>
+    <span>Voluntary, unpaid blood donation only. Always follow your blood bank's advice.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const groups=["O−","O+","A−","A+","B−","B+","AB−","AB+"];
+  const parse=g=>({abo:g.replace(/[+−]/g,""),pos:g.endsWith("+")});
+  const ant=a=>a==="O"?[]:a==="AB"?["A","B"]:[a];
+  const canGive=(d,r)=>{const D=parse(d),R=parse(r);
+    return ant(D.abo).every(x=>ant(R.abo).includes(x)) && (!D.pos||R.pos);};
+  const notes={"O−":"O− is the universal red-cell donor, which is why hospitals love O− donors in emergencies.",
+    "AB+":"AB+ is the universal red-cell recipient. AB plasma, on the other hand, can be given to everyone.",
+    "O+":"O+ is one of the most common blood groups, so it is needed every single day."};
+  const box=document.getElementById("groups"),give=document.getElementById("give"),get=document.getElementById("get"),fun=document.getElementById("fun");
+  function chips(el,fn){el.innerHTML="";groups.forEach(g=>{const s=document.createElement("span");s.className="chip"+(fn(g)?"":" off");s.textContent=g;el.appendChild(s);});}
+  function pick(g){
+    box.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===g));
+    chips(give,r=>canGive(g,r)); chips(get,d=>canGive(d,g));
+    document.getElementById("giveTitle").textContent=g+" can give to";
+    document.getElementById("getTitle").textContent=g+" can receive from";
+    fun.textContent=notes[g]||("Every "+g+" donor helps patients who share their blood type, and more.");
+  }
+  groups.forEach(g=>{const b=document.createElement("button");b.type="button";b.id="g-"+g.replace("−","neg").replace("+","pos");b.dataset.g=g;b.textContent=g;b.addEventListener("click",()=>pick(g));box.appendChild(b);});
+  pick("O+");
+
+  const out=document.getElementById("copied");
+  document.querySelectorAll(".copy").forEach(btn=>btn.addEventListener("click",()=>{
+    const el=document.getElementById(btn.dataset.target),label=btn.dataset.label;
+    const ok=()=>out.textContent="Copied the "+label+".";
+    const sel=()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);out.textContent="The "+label+" is selected. Press copy on your device.";};
+    try{navigator.clipboard.writeText(el.textContent).then(ok,sel);}catch(e){sel();}
+  }));
+})();
+</script>
+
+</body>
+</html>
